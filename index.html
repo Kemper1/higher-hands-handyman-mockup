@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Higher Hands Handyman — Lexington, KY</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #f7f2ea;
+      color: #221f1c;
+      font-family: 'Public Sans', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    ::selection { background: #c47a35; color: #fff; }
+    a { color: inherit; }
+
+    .disp { font-family: 'Bricolage Grotesque', 'Public Sans', sans-serif; }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding-left: 24px;
+      padding-right: 24px;
+    }
+
+    /* Photo placeholder pattern */
+    .ph {
+      background-image: repeating-linear-gradient(
+        135deg,
+        rgba(34,31,28,.05) 0 12px,
+        rgba(34,31,28,.09) 12px 24px
+      );
+    }
+
+    /* Service card hover */
+    .svc-card {
+      transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+    }
+    .svc-card:hover {
+      border-color: #c47a35 !important;
+      transform: translateY(-3px);
+      box-shadow: 0 14px 30px -16px rgba(34,31,28,.4);
+    }
+
+    /* Buttons */
+    .btn-primary { transition: background .15s; }
+    .btn-primary:hover { background: #b06b2a !important; }
+    .btn-outline { transition: background .15s, color .15s, border-color .15s; }
+    .btn-outline:hover { background: #221f1c !important; color: #fff !important; border-color: #221f1c !important; }
+
+    /* Nav / text links */
+    .nav-link, .text-link { transition: color .15s; }
+    .nav-link:hover, .text-link:hover { color: #c47a35; }
+
+    /* Hamburger button */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      gap: 5px;
+      width: 40px;
+      height: 40px;
+      cursor: pointer;
+      padding: 6px;
+      background: none;
+      border: none;
+      flex-shrink: 0;
+    }
+    .hamburger span {
+      display: block;
+      height: 2px;
+      background: #221f1c;
+      border-radius: 2px;
+      transition: transform .2s ease, opacity .2s ease;
+    }
+    body.nav-open .hamburger span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    body.nav-open .hamburger span:nth-child(2) { opacity: 0; }
+    body.nav-open .hamburger span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* Mobile nav */
+    .mobile-nav {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      background: rgba(247,242,234,.98);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(34,31,28,.1);
+      padding: 16px 24px 20px;
+      flex-direction: column;
+      gap: 0;
+    }
+    body.nav-open .mobile-nav { display: flex; }
+    .mobile-nav a {
+      font-size: 16px;
+      font-weight: 500;
+      text-decoration: none;
+      padding: 12px 4px;
+      border-bottom: 1px solid rgba(34,31,28,.08);
+    }
+    .mobile-nav a:last-child { border-bottom: none; }
+
+    /* Responsive grids */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: clamp(28px, 5vw, 64px);
+      align-items: center;
+    }
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+    .svc-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    .about-grid {
+      display: grid;
+      grid-template-columns: .85fr 1.15fr;
+      gap: clamp(28px, 5vw, 60px);
+      align-items: center;
+    }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(24px, 4vw, 48px);
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 32px;
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid,
+      .about-grid,
+      .contact-grid { grid-template-columns: 1fr; }
+      .svc-grid      { grid-template-columns: 1fr 1fr; }
+      .trust-grid    { grid-template-columns: 1fr 1fr; }
+      .footer-grid   { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 860px) {
+      .hide-sm { display: none !important; }
+      .hamburger { display: flex; }
+    }
+
+    @media (max-width: 560px) {
+      .svc-grid,
+      .trust-grid,
+      .footer-grid { grid-template-columns: 1fr; }
+      .container { padding-left: 16px; padding-right: 16px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div style="background:#222d25;color:#e9e2d4;font-size:13px;letter-spacing:.02em">
+  <div class="container" style="padding-top:8px;padding-bottom:8px;display:flex;align-items:center;justify-content:space-between;gap:16px">
+    <div style="display:flex;align-items:center;gap:18px;flex-wrap:wrap">
+      <span style="color:#d8a368;font-weight:600">Faith-Based</span>
+      <span style="opacity:.4">·</span>
+      <span style="color:#d8a368;font-weight:600">Veteran-Owned</span>
+      <span style="opacity:.4">·</span>
+      <span style="color:#d8a368;font-weight:600">Licensed &amp; Insured</span>
+    </div>
+    <a href="mailto:thehigherhands@gmail.com" class="text-link hide-sm" style="text-decoration:none;opacity:.85">thehigherhands@gmail.com</a>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header style="position:sticky;top:0;z-index:50;background:rgba(247,242,234,.92);backdrop-filter:blur(10px);border-bottom:1px solid rgba(34,31,28,.1)">
+  <div class="container" style="padding-top:14px;padding-bottom:14px;display:flex;align-items:center;justify-content:space-between;gap:20px;position:relative">
+
+    <a href="#top" style="display:flex;align-items:center;gap:12px;text-decoration:none">
+      <span class="disp" style="width:42px;height:42px;border-radius:11px;background:#222d25;color:#d8a368;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px">H</span>
+      <span style="display:flex;flex-direction:column;line-height:1.05">
+        <span class="disp" style="font-weight:700;font-size:17px;letter-spacing:-.01em">The Higher Hands</span>
+        <span style="font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#7a7167;font-weight:600">Handyman · Lexington, KY</span>
+      </span>
+    </a>
+
+    <nav class="hide-sm" style="display:flex;align-items:center;gap:26px;font-size:14.5px;font-weight:500">
+      <a href="#services" class="nav-link" style="text-decoration:none">Services</a>
+      <a href="#about" class="nav-link" style="text-decoration:none">About</a>
+      <a href="#contact" class="nav-link" style="text-decoration:none">Contact</a>
+      <a href="tel:859-279-1951" class="disp nav-link" style="text-decoration:none;font-weight:700;color:#222d25">859-279-1951</a>
+    </nav>
+
+    <div style="display:flex;align-items:center;gap:10px">
+      <a href="https://clienthub.getjobber.com/client_hubs/6030ef25-148b-4e24-b013-729b249ac599/public/work_request/new?source=social_media"
+         target="_blank" rel="noopener"
+         class="btn-primary disp"
+         style="background:#c47a35;color:#fff;text-decoration:none;font-weight:700;font-size:14.5px;padding:11px 18px;border-radius:10px;white-space:nowrap">
+        Get a Free Quote
+      </a>
+      <button class="hamburger" onclick="document.body.classList.toggle('nav-open')" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+
+    <!-- Mobile navigation drawer -->
+    <nav class="mobile-nav">
+      <a href="#services" class="nav-link" onclick="document.body.classList.remove('nav-open')">Services</a>
+      <a href="#about" class="nav-link" onclick="document.body.classList.remove('nav-open')">About</a>
+      <a href="#contact" class="nav-link" onclick="document.body.classList.remove('nav-open')">Contact</a>
+      <a href="tel:859-279-1951" class="disp nav-link" style="font-weight:700;color:#222d25" onclick="document.body.classList.remove('nav-open')">859-279-1951</a>
+    </nav>
+
+  </div>
+</header>
+
+<!-- HERO -->
+<section id="top" style="padding:clamp(40px,6vw,76px) 0 clamp(36px,5vw,60px)">
+  <div class="container">
+    <div class="hero-grid">
+
+      <div>
+        <div style="display:inline-flex;align-items:center;gap:9px;background:#fff;border:1px solid rgba(34,31,28,.12);padding:7px 14px;border-radius:100px;font-size:12.5px;font-weight:600;color:#5a5249;letter-spacing:.02em;margin-bottom:22px">
+          <span style="width:7px;height:7px;border-radius:50%;background:#3f7d52;display:inline-block"></span>
+          Serving Lexington &amp; surrounding areas
+        </div>
+        <h1 class="disp" style="margin:0 0 18px;font-size:clamp(38px,5.4vw,62px);line-height:1.02;letter-spacing:-.025em;font-weight:800">
+          Your to-do list,<br>finally <span style="color:#c47a35">done.</span>
+        </h1>
+        <p style="margin:0 0 30px;font-size:clamp(17px,1.5vw,19px);line-height:1.55;color:#5a5249;max-width:30em">
+          Trusted handyman &amp; home improvement services in Lexington, KY. From quick repairs to full kitchen and bath remodels — skilled, dependable, and done right the first time.
+        </p>
+        <div style="display:flex;flex-wrap:wrap;gap:13px;align-items:center">
+          <a href="tel:859-279-1951"
+             class="btn-primary disp"
+             style="background:#c47a35;color:#fff;text-decoration:none;font-weight:700;font-size:16px;padding:15px 26px;border-radius:12px;display:inline-flex;align-items:center;gap:10px">
+            Call 859-279-1951
+          </a>
+          <a href="https://clienthub.getjobber.com/client_hubs/6030ef25-148b-4e24-b013-729b249ac599/public/work_request/new?source=social_media"
+             target="_blank" rel="noopener"
+             class="btn-outline disp"
+             style="background:transparent;color:#221f1c;text-decoration:none;font-weight:700;font-size:16px;padding:14px 24px;border-radius:12px;border:1.5px solid rgba(34,31,28,.25)">
+            Set an Appointment
+          </a>
+        </div>
+        <div style="margin-top:28px;display:flex;align-items:center;gap:11px;font-size:13.5px;color:#7a7167">
+          <span style="letter-spacing:.04em">★★★★★</span>
+          <span>Top-rated by neighbors across Fayette County</span>
+        </div>
+      </div>
+
+      <div style="position:relative">
+        <div class="ph" style="aspect-ratio:4/5;border-radius:18px;border:1px solid rgba(34,31,28,.12);display:flex;align-items:flex-end;justify-content:center;padding:20px;overflow:hidden">
+          <span style="font-family:ui-monospace,Menlo,monospace;font-size:12px;color:#6b635a;background:#f7f2ea;border:1px dashed rgba(34,31,28,.3);padding:7px 12px;border-radius:7px">photo: completed project</span>
+        </div>
+        <div style="position:absolute;left:-14px;bottom:26px;background:#222d25;color:#fff;border-radius:14px;padding:15px 20px;box-shadow:0 18px 40px -18px rgba(34,31,28,.6)">
+          <div class="disp" style="font-size:26px;font-weight:800;color:#d8a368;line-height:1">30+ yrs</div>
+          <div style="font-size:12.5px;color:#cfc8ba;margin-top:2px">of craftsmanship</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- TRUST STRIP -->
+<section style="background:#222d25;color:#e9e2d4">
+  <div class="container trust-grid" style="padding-top:26px;padding-bottom:26px">
+    <div style="display:flex;flex-direction:column;gap:3px">
+      <span class="disp" style="color:#d8a368;font-weight:700;font-size:18px">Veteran-Owned</span>
+      <span style="font-size:13px;color:#a9a294">Discipline &amp; integrity</span>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:3px">
+      <span class="disp" style="color:#d8a368;font-weight:700;font-size:18px">Licensed &amp; Insured</span>
+      <span style="font-size:13px;color:#a9a294">Protected on every job</span>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:3px">
+      <span class="disp" style="color:#d8a368;font-weight:700;font-size:18px">Faith-Based</span>
+      <span style="font-size:13px;color:#a9a294">Honest, fair pricing</span>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:3px">
+      <span class="disp" style="color:#d8a368;font-weight:700;font-size:18px">Satisfaction Guarantee</span>
+      <span style="font-size:13px;color:#a9a294">Done right, guaranteed</span>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" style="padding:clamp(48px,6vw,84px) 0">
+  <div class="container">
+    <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:36px">
+      <div>
+        <div style="font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:#c47a35;font-weight:700;margin-bottom:10px">What we do</div>
+        <h2 class="disp" style="margin:0;font-size:clamp(28px,3.6vw,42px);line-height:1.05;letter-spacing:-.02em;font-weight:800;max-width:14em">A full range of handyman services in Lexington</h2>
+      </div>
+      <p style="margin:0;max-width:24em;font-size:15.5px;line-height:1.55;color:#5a5249">No job is too big or too small. Whatever your home needs, we have a skilled professional for the job.</p>
+    </div>
+
+    <div class="svc-grid">
+      <div class="svc-card" style="background:#fff;border:1px solid rgba(34,31,28,.1);border-radius:16px;padding:26px 24px;display:flex;flex-direction:column;gap:11px">
+        <span class="disp" style="font-size:13px;font-weight:700;color:#c47a35;letter-spacing:.04em">01</span>
+        <h3 class="disp" style="margin:0;font-size:20px;font-weight:700;letter-spacing:-.01em">General Repairs &amp; To-Do Lists</h3>
+        <p style="margin:0;font-size:14.5px;line-height:1.55;color:#5a5249">Turn your time-consuming "to-do" list into a "done" list. No job is too big or too small.</p>
+      </div>
+      <div class="svc-card" style="background:#fff;border:1px solid rgba(34,31,28,.1);border-radius:16px;padding:26px 24px;display:flex;flex-direction:column;gap:11px">
+        <span class="disp" style="font-size:13px;font-weight:700;color:#c47a35;letter-spacing:.04em">02</span>
+        <h3 class="disp" style="margin:0;font-size:20px;font-weight:700;letter-spacing:-.01em">Drywall &amp; Painting</h3>
+        <p style="margin:0;font-size:14.5px;line-height:1.55;color:#5a5249">Seamless drywall patching and a fresh coat of paint to bring any room back to life.</p>
+      </div>
+      <div class="svc-card" style="background:#fff;border:1px solid rgba(34,31,28,.1);border-radius:16px;padding:26px 24px;display:flex;flex-direction:column;gap:11px">
+        <span class="disp" style="font-size:13px;font-weight:700;color:#c47a35;letter-spacing:.04em">03</span>
+        <h3 class="disp" style="margin:0;font-size:20px;font-weight:700;letter-spacing:-.01em">Plumbing Repairs &amp; Installs</h3>
+        <p style="margin:0;font-size:14.5px;line-height:1.55;color:#5a5249">From a leaky faucet or running toilet to new installations — running smoothly and efficiently.</p>
+      </div>
+      <div class="svc-card" style="background:#fff;border:1px solid rgba(34,31,28,.1);border-radius:16px;padding:26px 24px;display:flex;flex-direction:column;gap:11px">
+        <span class="disp" style="font-size:13px;font-weight:700;color:#c47a35;letter-spacing:.04em">04</span>
+        <h3 class="disp" style="margin:0;font-size:20px;font-weight:700;letter-spacing:-.01em">Kitchen Remodeling</h3>
+        <p style="margin:0;font-size:14.5px;line-height:1.55;color:#5a5249">Cabinets, countertops, flooring and lighting — a beautiful, functional kitchen you'll love.</p>
+      </div>
+      <div class="svc-card" style="background:#fff;border:1px solid rgba(34,31,28,.1);border-radius:16px;padding:26px 24px;display:flex;flex-direction:column;gap:11px">
+        <span class="disp" style="font-size:13px;font-weight:700;color:#c47a35;letter-spacing:.04em">05</span>
+        <h3 class="disp" style="margin:0;font-size:20px;font-weight:700;letter-spacing:-.01em">Bathroom Remodeling</h3>
+        <p style="margin:0;font-size:14.5px;line-height:1.55;color:#5a5249">New vanities, fresh tile, and updated fixtures for a modern, stylish bathroom.</p>
+      </div>
+      <div class="svc-card" style="background:#fff;border:1px solid rgba(34,31,28,.1);border-radius:16px;padding:26px 24px;display:flex;flex-direction:column;gap:11px">
+        <span class="disp" style="font-size:13px;font-weight:700;color:#c47a35;letter-spacing:.04em">06</span>
+        <h3 class="disp" style="margin:0;font-size:20px;font-weight:700;letter-spacing:-.01em">Decks &amp; Fencing</h3>
+        <p style="margin:0;font-size:14.5px;line-height:1.55;color:#5a5249">New builds and expert repairs that add safety, value, and curb appeal to your property.</p>
+      </div>
+    </div>
+
+    <div style="margin-top:22px;text-align:center;font-size:14.5px;color:#7a7167">
+      Also: <span style="color:#221f1c;font-weight:600">Carpentry · Electrical Work · Flooring · Fencing &amp; Decks</span> — and the rest of your list.
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" style="background:#efe7d8;padding:clamp(48px,6vw,84px) 0">
+  <div class="container">
+    <div class="about-grid">
+
+      <div style="position:relative">
+        <div class="ph" style="aspect-ratio:4/5;border-radius:18px;border:1px solid rgba(34,31,28,.14);display:flex;align-items:flex-end;justify-content:center;padding:18px">
+          <span style="font-family:ui-monospace,Menlo,monospace;font-size:12px;color:#6b635a;background:#efe7d8;border:1px dashed rgba(34,31,28,.3);padding:7px 12px;border-radius:7px">photo: Daniel Mitchell, owner</span>
+        </div>
+      </div>
+
+      <div>
+        <div style="font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:#c47a35;font-weight:700;margin-bottom:14px">Meet the owner</div>
+        <blockquote class="disp" style="margin:0 0 22px;font-size:clamp(22px,2.6vw,30px);line-height:1.28;letter-spacing:-.01em;font-weight:600">
+          "I feel that my work is a direct reflection of my faith. I started Higher Hands to use my skills and knowledge to serve others."
+        </blockquote>
+        <div style="display:flex;align-items:center;gap:13px;margin-bottom:24px">
+          <span class="disp" style="width:44px;height:44px;border-radius:50%;background:#222d25;color:#d8a368;display:flex;align-items:center;justify-content:center;font-weight:800;flex-shrink:0">DM</span>
+          <div style="line-height:1.2">
+            <div class="disp" style="font-weight:700;font-size:16px">Daniel Mitchell</div>
+            <div style="font-size:13px;color:#7a7167">Owner · The Higher Hands Handyman</div>
+          </div>
+        </div>
+        <p style="margin:0;font-size:15.5px;line-height:1.62;color:#4f483f;max-width:38em">
+          For over 30 years, Daniel has honed his craft with a single mission: to use his expertise to make a positive impact. As a veteran-owned and faith-based company, we approach every project with integrity, transparent communication, and fair pricing — earning your trust with every single job, treating your home with the same care we give our own.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CTA BAND -->
+<section style="background:#c47a35;color:#fff;padding:clamp(40px,5vw,64px) 0">
+  <div class="container" style="display:flex;align-items:center;justify-content:space-between;gap:28px;flex-wrap:wrap">
+    <div>
+      <h2 class="disp" style="margin:0 0 8px;font-size:clamp(26px,3.4vw,38px);line-height:1.05;letter-spacing:-.02em;font-weight:800">Ready for an appointment?</h2>
+      <p style="margin:0;font-size:16px;line-height:1.5;color:#fdeede;max-width:34em">Tell us a little about the work you need done and we'll get right back to you. Free quotes and friendly advice, always.</p>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:13px">
+      <a href="tel:859-279-1951"
+         class="disp"
+         style="background:#fff;color:#221f1c;text-decoration:none;font-weight:700;font-size:16px;padding:15px 26px;border-radius:12px">
+        Call 859-279-1951
+      </a>
+      <a href="https://clienthub.getjobber.com/client_hubs/6030ef25-148b-4e24-b013-729b249ac599/public/work_request/new?source=social_media"
+         target="_blank" rel="noopener"
+         class="disp"
+         style="background:#222d25;color:#fff;text-decoration:none;font-weight:700;font-size:16px;padding:15px 26px;border-radius:12px">
+        Book Online
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" style="padding:clamp(48px,6vw,84px) 0">
+  <div class="container">
+    <div class="contact-grid">
+
+      <div>
+        <div style="font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:#c47a35;font-weight:700;margin-bottom:12px">Get in touch</div>
+        <h2 class="disp" style="margin:0 0 18px;font-size:clamp(28px,3.6vw,40px);line-height:1.04;letter-spacing:-.02em;font-weight:800">Here when you need us.</h2>
+        <p style="margin:0;font-size:15.5px;line-height:1.6;color:#5a5249;max-width:34em">Reach out for a free, no-pressure quote. We're happy to talk through your project and help you figure out the best next step.</p>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <a href="tel:859-279-1951" class="svc-card" style="text-decoration:none;background:#fff;border:1px solid rgba(34,31,28,.1);border-radius:14px;padding:20px 22px;display:flex;flex-direction:column;gap:3px">
+          <span style="font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#7a7167;font-weight:700">Call or text</span>
+          <span class="disp" style="font-size:24px;font-weight:800;color:#222d25">859-279-1951</span>
+        </a>
+        <a href="mailto:thehigherhands@gmail.com" class="svc-card" style="text-decoration:none;background:#fff;border:1px solid rgba(34,31,28,.1);border-radius:14px;padding:20px 22px;display:flex;flex-direction:column;gap:3px">
+          <span style="font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#7a7167;font-weight:700">Email</span>
+          <span class="disp" style="font-size:18px;font-weight:700;color:#222d25">thehigherhands@gmail.com</span>
+        </a>
+        <div style="background:#fff;border:1px solid rgba(34,31,28,.1);border-radius:14px;padding:20px 22px;display:flex;flex-direction:column;gap:3px">
+          <span style="font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#7a7167;font-weight:700">Service area</span>
+          <span class="disp" style="font-size:18px;font-weight:700;color:#222d25">Lexington, KY &amp; surrounding areas</span>
+          <span style="font-size:13.5px;color:#7a7167">Fayette County and nearby communities</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer style="background:#222d25;color:#cfc8ba">
+  <div class="container footer-grid" style="padding-top:48px;padding-bottom:22px">
+    <div>
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px">
+        <span class="disp" style="width:40px;height:40px;border-radius:11px;background:#c47a35;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:19px">H</span>
+        <span class="disp" style="font-weight:700;font-size:17px;color:#fff">The Higher Hands Handyman</span>
+      </div>
+      <p style="margin:0;font-size:14px;line-height:1.6;max-width:30em;color:#a9a294">Faith-based, veteran-owned home repair &amp; improvement, serving Lexington, KY and surrounding areas with craftsmanship you can trust.</p>
+    </div>
+    <div>
+      <div class="disp" style="color:#fff;font-weight:700;font-size:14px;margin-bottom:12px">Explore</div>
+      <div style="display:flex;flex-direction:column;gap:9px;font-size:14px">
+        <a href="#services" class="text-link" style="text-decoration:none">Services</a>
+        <a href="#about" class="text-link" style="text-decoration:none">About</a>
+        <a href="#contact" class="text-link" style="text-decoration:none">Contact</a>
+        <a href="https://clienthub.getjobber.com/client_hubs/6030ef25-148b-4e24-b013-729b249ac599/public/work_request/new?source=social_media"
+           target="_blank" rel="noopener" class="text-link" style="text-decoration:none">Book an appointment</a>
+      </div>
+    </div>
+    <div>
+      <div class="disp" style="color:#fff;font-weight:700;font-size:14px;margin-bottom:12px">Contact</div>
+      <div style="display:flex;flex-direction:column;gap:9px;font-size:14px">
+        <a href="tel:859-279-1951" class="text-link" style="text-decoration:none">859-279-1951</a>
+        <a href="mailto:thehigherhands@gmail.com" class="text-link" style="text-decoration:none">thehigherhands@gmail.com</a>
+        <span style="color:#a9a294">Lexington, KY</span>
+      </div>
+    </div>
+  </div>
+  <div style="border-top:1px solid rgba(255,255,255,.1)">
+    <div class="container" style="padding-top:16px;padding-bottom:16px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:12.5px;color:#8f887b">
+      <span>© 2026 The Higher Hands Handyman. All rights reserved.</span>
+      <span style="font-family:ui-monospace,Menlo,monospace;font-size:11px">Mockup concept — not the live site</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
